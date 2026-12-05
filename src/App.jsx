@@ -157,8 +157,17 @@ export default function App() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={'mailto:' + profile.email} className="px-6 py-3 rounded-full bg-spark text-ink font-bold hover:brightness-110 transition">{profile.email}</a>
               <a href={'tel:' + profile.phone.replace(/\s/g, '')} className="px-6 py-3 rounded-full glass hover:border-cy transition">{profile.phone}</a>
-              {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noreferrer" className="px-6 py-3 rounded-full glass hover:border-cy transition">LinkedIn</a>}
-            </div>
+
+              {profile.linkedin && (
+                <a
+                  href={/^https?:\/\//i.test(profile.linkedin) ? profile.linkedin : 'https://' + profile.linkedin.replace(/^\/+/, '')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-6 py-3 rounded-full glass hover:border-cy transition"
+                >
+                  LinkedIn
+                </a>
+              )}            </div>
           </Reveal>
           <p className="mt-20 text-xs text-steel/60 font-mono">© {new Date().getFullYear()} {profile.name}</p>
         </section>
