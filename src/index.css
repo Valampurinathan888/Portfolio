@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@theme {
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-ink: #050811;
+  --color-spark: #ff5a1f;
+  --color-cy: #22d3ee;
+  --color-steel: #8ea4bc;
+}
+html { scroll-behavior: smooth; }
+body { background: linear-gradient(180deg,#050811,#0c1324) fixed; color: #e6edf7; font-family: var(--font-sans); overflow-x: hidden; }
+::selection { background: #ff5a1f; color: #070b14; }
+.glass { background: rgba(9, 15, 30, .68); backdrop-filter: blur(14px); border: 1px solid rgba(159,176,200,.14); }
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+.grad { background: linear-gradient(90deg,#ff5a1f,#fbbf24 55%,#22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.outline-text { -webkit-text-stroke: 1px rgba(230,237,247,.55); color: transparent; }
+.tilt { transition: transform .15s ease-out; transform-style: preserve-3d; }
+@keyframes blink { 50% { opacity: 0 } }
+.caret { animation: blink 1s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } .caret { animation: none; } }
+:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; }
