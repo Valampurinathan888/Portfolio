@@ -4,7 +4,7 @@ export const profile = {
   email: 'valampuri888@gmail.com',
   phone: '+971 50 855 3586',
   location: 'Dubai, United Arab Emirates',
-  linkedin: '', // paste your LinkedIn URL here
+  linkedin: 'www.linkedin.com/in/valampurinathan', // paste your LinkedIn URL here
   summary:
     'Over 6 years of international experience delivering high-precision reinforcement shop drawings, 3D BIM rebar models and Bar Bending Schedules across high-rise, commercial, infrastructure and luxury residential developments in the UAE and UK.',
 }
